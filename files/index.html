@@ -1134,7 +1134,7 @@ body{-webkit-user-select:none;user-select:none}input,textarea,[contenteditable]{
     </section>
     <section id="upSec">
       <h3>Game updates</h3>
-      <p class="note" id="upNote">This game is version <b id="upCur">0.88.3</b>.</p>
+      <p class="note" id="upNote">This game is version <b id="upCur">0.88.4</b>.</p>
       <div class="row"><button class="btn sm" id="upChk">Check for updates</button><button class="btn sm" id="upGo" hidden>Update now</button></div>
     </section>
     <section class="row">
@@ -1146,7 +1146,7 @@ body{-webkit-user-select:none;user-select:none}input,textarea,[contenteditable]{
 </div>
 
 <script>/* 0.88.2: when a painting was chosen (hash ends with !), never flash the main menu during the reload */try{if(/[#&]p=[a-z0-9]+!/.test(location.hash))document.documentElement.classList.add('pzSkip');}catch(e){}</script>
-<div id="mainMenu" role="dialog" aria-label="Main menu"><div class="mmVer">v0.88.3</div><button id="mmUp" hidden><span>New version</span> <b id="mmUpV"></b> <span>· Update</span></button><div class="mmStage">
+<div id="mainMenu" role="dialog" aria-label="Main menu"><div class="mmVer">v0.88.4</div><button id="mmUp" hidden><span>New version</span> <b id="mmUpV"></b> <span>· Update</span></button><div class="mmStage">
   <img src="ui/menu-bg.webp" alt="">
   <div class="mmTitle"><b>Masterpiece Puzzles</b><small>Old masters, piece by piece</small></div>
   <button class="mmBtn" data-mm="play" style="top:35.9%" aria-label="Play"><span class="mmLA"><i class="mmFit">Play</i></span></button>
@@ -2997,7 +2997,7 @@ function factRare(o){if(o.rare!=null)return !!o.rare;const m=Math.max(...FACTS.m
    and that chance grows by 12% for every finished puzzle without a Legendary; after 7 such puzzles in a row the next one gives it for sure. */
 function histGet(){let h={};try{h=JSON.parse(localStorage.getItem('pz.hist')||'{}')||{};}catch(e){}h.sinceLeg=h.sinceLeg||0;h.games=h.games||0;h.got=h.got||{};return h;}
 function histPut(h){try{localStorage.setItem('pz.hist',JSON.stringify(h));}catch(e){}}
-function legChance(n,since){if(n<100)return 0;if(since>=7)return 100;return Math.min(100,(n>=500?15:n>=200?8:4)+since*12);}
+function legChance(n,since){if(n<100)return 0;if(since>=4)return 100;return Math.min(100,(n>=500?40:n>=200?25:15)+since*20);} /* 0.88.4 Ali: higher odds (was 4/8/15 +12, sure after 7) */
 let legRolled=null;
 function legLuck(){if(legRolled!==null)return legRolled;if(mode!=='main')return false;legRolled=Math.random()*100<legChance(pieces.length,histGet().sinceLeg);return legRolled;}
 let histLast='';
@@ -3964,7 +3964,7 @@ document.querySelectorAll('[data-pm]').forEach(b=>{const k=b.dataset.pm;if(!PM_I
 /* 0.84.0 (Ali 2026-11-29): "Set to default" replaces Restart in Settings */
 /* 0.86.2: in-game update check. The desktop app downloads new files when it starts,
    so "Update now" closes the game; opening it again installs the new version. */
-const GAME_VER='0.88.3',UP_URL='https://raw.githubusercontent.com/alien897/puzzle-updates/main/manifest.json';
+const GAME_VER='0.88.4',UP_URL='https://raw.githubusercontent.com/alien897/puzzle-updates/main/manifest.json';
 const IS_APP=/Electron/i.test(navigator.userAgent);
 const upNum=v=>String(v||'0').split('.').map(n=>parseInt(n)||0).reduce((a,n)=>a*1000+n,0);
 let UP_LATEST=null;
