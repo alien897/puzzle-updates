@@ -1,2 +1,2 @@
 # Puzzle updates
-Update files for the puzzle game prototype. Version 0.88.4.
+Update files for the puzzle game prototype. Version 0.88.5.
